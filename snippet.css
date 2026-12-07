@@ -1,0 +1,72 @@
+/* DigiMuziek AI Spotter: styling of the notification card (created in spotter.js) */
+.dm-ai-card {
+  --dm-ai-color: #8a8a8a;
+  position: fixed;
+  left: 50%;
+  bottom: calc(var(--lw-dock-h, 68px) + 24px);
+  transform: translateX(-50%);
+  z-index: 9000;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: min(460px, calc(100% - 32px));
+  padding: 12px 10px 12px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-left: 4px solid var(--dm-ai-color);
+  border-radius: 10px;
+  background: #1c1c1f;
+  color: #f4f4f5;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+  font-size: 13px;
+  line-height: 1.45;
+}
+.dm-ai-ai { --dm-ai-color: #ff9f1a; }
+.dm-ai-clean { --dm-ai-color: #3ecf74; }
+.dm-ai-error { --dm-ai-color: #ff5a5a; }
+.dm-ai-text { min-width: 0; overflow-wrap: anywhere; }
+.dm-ai-heading { font-size: 14px; font-weight: 700; }
+.dm-ai-line { color: #c9c9ce; }
+.dm-ai-close {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #c9c9ce;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+.dm-ai-close:hover { background: rgba(255, 255, 255, 0.12); color: #fff; }
+
+/* Mini player: the window can be just 56px high, so show only a small badge at
+   the bottom left (on the artwork) and keep the controls free. */
+.dm-ai-badge { display: none; }
+body:has([data-lw="mini-player"]) .dm-ai-card {
+  left: 5px;
+  bottom: 5px;
+  transform: none;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.6);
+}
+body:has([data-lw="mini-player"]) :is(.dm-ai-text, .dm-ai-close) { display: none; }
+body:has([data-lw="mini-player"]) .dm-ai-badge {
+  display: block;
+  min-width: 26px;
+  padding: 3px 6px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--dm-ai-color);
+  color: #111;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.2;
+  cursor: pointer;
+}

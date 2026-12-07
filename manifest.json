@@ -1,0 +1,16 @@
+{
+  "id": "digimuziek-ai-spotter",
+  "name": "DigiMuziek AI Spotter",
+  "type": "snippet",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "minAppVersion": "3.0.0",
+  "author": { "name": "DigiMuziek", "github": "HandMuse" },
+  "description": "Alerts you when Deezer has flagged the current track as AI music. Sends artist, album and title to digimuziek.nl, which forwards the lookup to Deezer. Restart LastWave after installing or updating.",
+  "tags": ["ai", "detection", "deezer"],
+  "previews": ["previews/1.jpg", "previews/2.jpg"],
+  "swatch": ["#121212", "#232323", "#a238ff"],
+  "updatedAt": "2026-12-07",
+  "entry": "snippet.css",
+  "script": "spotter.js"
+}
