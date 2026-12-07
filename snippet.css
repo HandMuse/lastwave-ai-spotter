@@ -1,4 +1,7 @@
 /* DigiMuziek AI Spotter: styling of the notification card (created in spotter.js) */
+/* Marker for spotter.js: present only while the plugin is switched on */
+:root { --dm-ai-spotter: 1; }
+
 .dm-ai-card {
   --dm-ai-color: #8a8a8a;
   position: fixed;
@@ -6,7 +9,7 @@
   bottom: calc(var(--lw-dock-h, 68px) + 24px);
   transform: translateX(-50%);
   z-index: 9000;
-  display: flex;
+  display: flex !important;
   align-items: flex-start;
   gap: 12px;
   box-sizing: border-box;

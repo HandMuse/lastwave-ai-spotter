@@ -17,6 +17,13 @@ let autoRun = 0;           // sequence number: only the latest automatic check m
 let checkedAlbum = null;   // album used to check the current track
 let dismissedId = null;    // track whose notification was dismissed
 
+// Switching a snippet off in LastWave removes its CSS right away, but its script
+// keeps running until a restart. So the script looks for a marker in snippet.css
+// and sends nothing when that is gone.
+function isEnabled() {
+  return getComputedStyle(document.documentElement).getPropertyValue('--dm-ai-spotter').trim() !== '';
+}
+
 // ── Remember albums ────────────────────────────────────────────────────────
 // The player sometimes passes a track without its album, while the context menu
 // does know it. An exact match needs the album, so we remember every album we
@@ -126,6 +133,7 @@ function showCard(kind, badge, heading, lines, sticky) {
   card = document.createElement('div');
   card.className = 'dm-ai-card dm-ai-' + kind;
   card.setAttribute('role', 'status');
+  card.style.display = 'none'; // snippet.css overrides this, so switching off hides the card
 
   const text = document.createElement('div');
   text.className = 'dm-ai-text';
@@ -182,6 +190,7 @@ function showError(err) {
 
 // ── Automatic: only notify on an AI flag ──────────────────────────────
 async function autoCheck(track) {
+  if (!isEnabled()) return;
   const run = ++autoRun;
   checkedAlbum = albumOf(track);
   try {
@@ -220,6 +229,7 @@ function onQueue(queue) {
 
 // ── Manual: always show a result ───────────────────────────────────────────
 async function onMenu(track) {
+  if (!isEnabled()) return; // the menu item stays visible until LastWave restarts
   learnAlbums([track]);
   if (track.id === lastTrackId) {
     // This result takes priority over an automatic check still running.

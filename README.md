@@ -32,7 +32,7 @@ The plugin sends the **artist, album and title** of the track you play or check 
 - As with any website, the web host's access logs may contain your IP address and the requested URL.
 - Album names of up to 500 tracks are stored locally in LastWave to improve matching.
 
-Don't want this? Disable the plugin and nothing is sent.
+Don't want this? Switch the plugin off and it stops sending lookups right away. The menu item stays visible until you restart LastWave, but does nothing.
 
 ## Limitations
 
